@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "oxc"
+  ],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "eslint/no-unused-vars": "error",
+    "eslint/arrow-body-style": "error",
+    "eslint/block-scoped-var": "error",
+    "eslint/capitalized-comments": "warn",
+    "eslint/class-methods-use-this": "warn",
+    "eslint/complexity": "warn",
+    "eslint/curly": "error",
+    "eslint/default-case": "warn",
+    "eslint/default-case-last": "error",
+    "eslint/default-param-last": "error",
+    "eslint/eqeqeq": ["error", "smart"],
+    "eslint/no-array-constructor": "error",
+    "eslint/no-await-in-loop": "warn",
+    "eslint/no-bitwise": "error",
+    "eslint/no-duplicate-imports": "error",
+    "eslint/no-else-return": "warn",
+    "eslint/no-empty-function": "warn",
+    "eslint/no-inline-comments": "warn",
+    "eslint/no-lonely-if": "warn",
+    "eslint/no-loop-func": "error",
+    "eslint/no-nested-ternary": "error",
+    "eslint/no-unreachable-loop": "warn",
+    "eslint/no-useless-assignment": "warn",
+    "eslint/no-useless-return": "warn",
+    "eslint/no-var": "error",
+    "eslint/prefer-const": "error",
+    "eslint/require-await": "warn"
+  },
+  "env": {
+    "builtin": true
+  }
+}

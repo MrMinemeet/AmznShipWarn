@@ -24,7 +24,8 @@
     "build": "node ./tools/build.mjs",
     "test": "echo \"Error: no test specified\" && exit 1",
     "fmt": "oxfmt --check",
-    "fmt:apply": "oxfmt"
+    "fmt:apply": "oxfmt",
+    "lint": "oxlint"
   },
   "engines": {
     "node": ">=20.0.0",
@@ -33,6 +34,7 @@
   "devDependencies": {
     "fflate": "^0.8.3",
     "google-closure-compiler": "^20240317.0.0",
-    "oxfmt": "^0.84.0"
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0"
   }
 }

@@ -78,7 +78,8 @@ function isNonAmazonFulfillment() {
 			element =>
 				element.tagName === "SPAN" &&
 				!element.innerText.toLowerCase().includes("amazon") &&
-				element.closest('[id*="fulfillerInfo" i]') !== null // Case-insensitive attribute selector
+				// Case-insensitive attribute selector
+				element.closest('[id*="fulfillerInfo" i]') !== null
 		)
 	) {
 		return true;
@@ -92,7 +93,8 @@ function isNonAmazonFulfillment() {
 			element =>
 				element.tagName === "SPAN" &&
 				!element.innerText.toLowerCase().includes("amazon") &&
-				element.closest('[id*="merchantInfoFeature" i]') !== null // Dynamically searches up the DOM tree
+				// Dynamically searches up the DOM tree
+				element.closest('[id*="merchantInfoFeature" i]') !== null
 		);
 	}
 
