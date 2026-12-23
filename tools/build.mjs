@@ -5,6 +5,7 @@
  */
 import * as fs from "node:fs";
 import * as path from "path";
+
 import { zip } from "fflate";
 import closureCompiler from "google-closure-compiler";
 const { compiler } = closureCompiler;
@@ -85,7 +86,7 @@ async function zipFiles(sources, targetFile) {
 	return new Promise((resolve, reject) => {
 		zip(files, { level: 9 }, (err, data) => {
 			if (err) return reject(err);
-			fs.writeFile(targetFile, data, (writeErr) => {
+			fs.writeFile(targetFile, data, writeErr => {
 				if (writeErr) reject(writeErr);
 				else resolve(`ZIP archive written to ${targetFile}`);
 			});
@@ -103,10 +104,11 @@ for (const dir of [OUT_FOLDER, TMP_FOLDER]) {
 
 // Minify, then create both ZIP archives
 minify(SOURCE_FILE, MINIFIED_FILE)
-	.then(() => Promise.all([
-		zipFiles([MINIFIED_FILE, ...ADDITIONAL_ZIP_FILES], RELEASE_ZIP_FILE),
-		zipFiles([SOURCE_FILE, ...ADDITIONAL_ZIP_FILES], AMO_ZIP_FILE),
-	]))
+	.then(() =>
+		Promise.all([
+			zipFiles([MINIFIED_FILE, ...ADDITIONAL_ZIP_FILES], RELEASE_ZIP_FILE),
+			zipFiles([SOURCE_FILE, ...ADDITIONAL_ZIP_FILES], AMO_ZIP_FILE)
+		])
+	)
 	.then(msgs => msgs.forEach(m => console.log(m)))
 	.catch(console.error);
-

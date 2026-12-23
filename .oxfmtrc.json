@@ -1,0 +1,16 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"ignorePatterns": [
+    "*.css",
+    "*.html",
+    "*.json",
+  ],
+	"arrowParens": "avoid",
+	"printWidth": 120,
+	"tabWidth": 4,
+	"useTabs": true,
+	"semi": true,
+	"trailingComma": "none",
+	"sortImports": true,
+	"sortPackageJson": true
+}
