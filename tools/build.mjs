@@ -5,6 +5,7 @@
  */
 import * as fs from "node:fs";
 import * as path from "path";
+
 import { zip } from "fflate";
 import closureCompiler from "google-closure-compiler";
 const { compiler } = closureCompiler;
@@ -31,7 +32,7 @@ const AMO_ZIP_FILE = path.join(OUT_FOLDER, "AmznShipWarn_non_minified.zip");
  * @param {string} destFile Path to the destination file
  * @return {Promise<string>} A promise that resolves when the file has been minified
  */
-async function minify(srcFile, destFile) {
+function minify(srcFile, destFile) {
 	return new Promise((resolve, reject) => {
 		new compiler({
 			js: srcFile,
@@ -72,7 +73,7 @@ function collectDir(dirPath, prefix, result) {
  * @param {string} targetFile Where to write the ZIP archive
  * @returns {Promise<string>}
  */
-async function zipFiles(sources, targetFile) {
+function zipFiles(sources, targetFile) {
 	/** @type {Record<string, Uint8Array>} */
 	const files = {};
 	for (const src of sources) {
@@ -84,10 +85,15 @@ async function zipFiles(sources, targetFile) {
 	}
 	return new Promise((resolve, reject) => {
 		zip(files, { level: 9 }, (err, data) => {
-			if (err) return reject(err);
-			fs.writeFile(targetFile, data, (writeErr) => {
-				if (writeErr) reject(writeErr);
-				else resolve(`ZIP archive written to ${targetFile}`);
+			if (err) {
+				return reject(err);
+			}
+			fs.writeFile(targetFile, data, writeErr => {
+				if (writeErr) {
+					reject(writeErr);
+				} else {
+					resolve(`ZIP archive written to ${targetFile}`);
+				}
 			});
 		});
 	});
@@ -103,10 +109,11 @@ for (const dir of [OUT_FOLDER, TMP_FOLDER]) {
 
 // Minify, then create both ZIP archives
 minify(SOURCE_FILE, MINIFIED_FILE)
-	.then(() => Promise.all([
-		zipFiles([MINIFIED_FILE, ...ADDITIONAL_ZIP_FILES], RELEASE_ZIP_FILE),
-		zipFiles([SOURCE_FILE, ...ADDITIONAL_ZIP_FILES], AMO_ZIP_FILE),
-	]))
+	.then(() =>
+		Promise.all([
+			zipFiles([MINIFIED_FILE, ...ADDITIONAL_ZIP_FILES], RELEASE_ZIP_FILE),
+			zipFiles([SOURCE_FILE, ...ADDITIONAL_ZIP_FILES], AMO_ZIP_FILE)
+		])
+	)
 	.then(msgs => msgs.forEach(m => console.log(m)))
 	.catch(console.error);
-

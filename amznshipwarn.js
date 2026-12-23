@@ -40,13 +40,13 @@ function init() {
 		warningElement.title = warningText;
 		expanderContent.parentElement?.insertBefore(warningElement, expanderContent);
 	} else {
-		console.warn("Offer box not found. Failed to add warning message")
+		console.warn("Offer box not found. Failed to add warning message");
 	}
 
 	// Add warning symbols to "Buy now" and "Add to cart" buttons
 	const addToCartButton = document.getElementById("submit.add-to-cart");
 	if (addToCartButton) {
-		addToCartButton.textContent = `📦🚨 ${addToCartButton.textContent}`;;
+		addToCartButton.textContent = `📦🚨 ${addToCartButton.textContent}`;
 	} else {
 		console.warn("'Add to cart' button not found. Not able to add warning symbol");
 	}
@@ -73,11 +73,15 @@ function isNonAmazonFulfillment() {
 	}
 
 	// Check traditional layout
-	if (offerTextElementsArray.some((element) =>
-		element.tagName === "SPAN" && 
-		!element.innerText.toLowerCase().includes("amazon") && 
-		element.closest('[id*="fulfillerInfo" i]') !== null // Case-insensitive attribute selector
-	)) {
+	if (
+		offerTextElementsArray.some(
+			element =>
+				element.tagName === "SPAN" &&
+				!element.innerText.toLowerCase().includes("amazon") &&
+				// Case-insensitive attribute selector
+				element.closest('[id*="fulfillerInfo" i]') !== null
+		)
+	) {
 		return true;
 	}
 
@@ -85,10 +89,12 @@ function isNonAmazonFulfillment() {
 	console.debug("No non-amazon offer found in traditional layout! Checking combined 'sold and fulfiled' layout");
 
 	if (document.getElementById("fulfillerInfoFeature_feature_div")?.childElementCount === 0) {
-		return offerTextElementsArray.some((element) =>
-			element.tagName === "SPAN" && 
-			!element.innerText.toLowerCase().includes("amazon") && 
-			element.closest('[id*="merchantInfoFeature" i]') !== null // Dynamically searches up the DOM tree
+		return offerTextElementsArray.some(
+			element =>
+				element.tagName === "SPAN" &&
+				!element.innerText.toLowerCase().includes("amazon") &&
+				// Dynamically searches up the DOM tree
+				element.closest('[id*="merchantInfoFeature" i]') !== null
 		);
 	}
 
